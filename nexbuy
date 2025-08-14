@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NexBuy - Jogo de Treinamento</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff5f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  header {
+    background: #b91c1c;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+  .carrinho {
+    position: relative;
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+  .carrinho span {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: white;
+    color: #b91c1c;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+  nav {
+    background: white;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav a {
+    color: #b91c1c;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+  nav a:hover {
+    background: #b91c1c;
+    color: white;
+  }
+  main {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .pergunta {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .opcao {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    font-size: 1rem;
+    border: 2px solid #b91c1c;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    color: #b91c1c;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .opcao:hover {
+    background: #ffeaea;
+  }
+  .opcao.selecionada {
+    background: #b91c1c;
+    color: white;
+  }
+  .resultado {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+  .certo {
+    color: green;
+  }
+  .errado {
+    color: red;
+  }
+  .botoes-acao {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+  }
+  .botoes-acao button {
+    flex: 1;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+  }
+  .confirmar {
+    background: #b91c1c;
+    color: white;
+  }
+  .confirmar:hover {
+    background: #dc2626;
+  }
+  .voltar {
+    background: white;
+    color: #b91c1c;
+    border: 2px solid #b91c1c;
+  }
+  .voltar:hover {
+    background: #b91c1c;
+    color: white;
+  }
+  section {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+  section h2 {
+    color: #b91c1c;
+  }
+  a {
+    color: #b91c1c;
+  }
+  a:hover {
+    color: #dc2626;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 NexBuy</h1>
+  <div class="carrinho" onclick="verCarrinho()">
+    🛍️
+    <span id="contadorCarrinho">0</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#jogo">Jogo</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#passos">Como Comprar</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<main id="jogo">
+  <div class="pergunta" id="pergunta"></div>
+  <div id="opcoes"></div>
+  <div class="botoes-acao">
+    <button class="voltar" onclick="voltarPergunta()">⬅ Voltar</button>
+    <button class="confirmar" onclick="confirmarResposta()">✅ Confirmar</button>
+  </div>
+  <div class="resultado" id="resultado"></div>
+</main>
+
+<section id="sobre">
+  <h2>Sobre a NexBuy</h2>
+  <p>A NexBuy é uma empresa de compras e varejo online que oferece um marketplace com milhares de produtos. Nossa missão é simplificar a vida do cliente, proporcionando uma experiência de compra rápida, segura e personalizada.</p>
+</section>
+
+<section id="passos">
+  <h2>Como comprar na NexBuy</h2>
+  <ol>
+    <li>Pesquise pelo produto que deseja.</li>
+    <li>Adicione ao carrinho.</li>
+    <li>Escolha a forma de pagamento (Pix, cartão, carteiras digitais).</li>
+    <li>Acompanhe sua entrega pelo código de rastreio.</li>
+  </ol>
+</section>
+
+<section id="contato">
+  <h2>Fale com a gente</h2>
+  <p>Email: <a href="mailto:marcusviniciusvier@gmail.com">marcusviniciusvier@gmail.com</a></p>
+</section>
+
+<script>
+  let contadorCarrinho = 0;
+
+  function verCarrinho() {
+    alert("Itens no carrinho: " + contadorCarrinho);
+  }
+
+  const perguntas = [
+    {
+      texto: "1️⃣ Qual é o primeiro passo para comprar na NexBuy?",
+      opcoes: ["Procurar o produto desejado", "Pagar antes de escolher", "Ligar para o suporte"],
+      correta: 0,
+      explicacao: "Na NexBuy, primeiro você pesquisa ou navega para encontrar o produto desejado."
+    },
+    {
+      texto: "2️⃣ Depois de escolher o produto, o que fazer?",
+      opcoes: ["Adicionar ao carrinho", "Fechar o navegador", "Esperar promoção"],
+      correta: 0,
+      explicacao: "Após escolher, adicione o produto ao carrinho para seguir para o pagamento."
+    },
+    {
+      texto: "3️⃣ Quais formas de pagamento a NexBuy aceita?",
+      opcoes: ["Pix, cartão e carteiras digitais", "Apenas cheque", "Somente dinheiro físico"],
+      correta: 0,
+      explicacao: "A NexBuy aceita Pix, cartões de crédito/débito e carteiras digitais de forma segura."
+    },
+    {
+      texto: "4️⃣ Como acompanhar seu pedido?",
+      opcoes: ["Usando o código de rastreio", "Esperando sem verificar", "Ligando todo dia"],
+      correta: 0,
+      explicacao: "Você pode acompanhar seu pedido usando o código de rastreio no site."
+    }
+  ];
+
+  let perguntaAtual = 0;
+  let respostaSelecionada = null;
+
+  function mostrarPergunta() {
+    const p = perguntas[perguntaAtual];
+    document.getElementById("pergunta").textContent = p.texto;
+    const opcoesDiv = document.getElementById("opcoes");
+    opcoesDiv.innerHTML = "";
+    document.getElementById("resultado").textContent = "";
+    respostaSelecionada = null;
+
+    p.opcoes.forEach((opcao, index) => {
+      const btn = document.createElement("button");
+      btn.textContent = opcao;
+      btn.className = "opcao";
+      btn.onclick = () => selecionarOpcao(btn, index);
+      opcoesDiv.appendChild(btn);
+    });
+  }
+
+  function selecionarOpcao(botao, index) {
+    document.querySelectorAll(".opcao").forEach(b => b.classList.remove("selecionada"));
+    botao.classList.add("selecionada");
+    respostaSelecionada = index;
+  }
+
+  function confirmarResposta() {
+    if (respostaSelecionada === null) {
+      alert("Selecione uma opção antes de confirmar!");
+      return;
+    }
+    const p = perguntas[perguntaAtual];
+    const resultadoDiv = document.getElementById("resultado");
+    if (respostaSelecionada === p.correta) {
+      resultadoDiv.textContent = "✅ Correto! " + p.explicacao;
+      resultadoDiv.className = "resultado certo";
+      // Adiciona ao carrinho apenas se a resposta for correta
+      contadorCarrinho++;
+      document.getElementById("contadorCarrinho").textContent = contadorCarrinho;
+    } else {
+      resultadoDiv.textContent = "❌ Ops! " + p.explicacao;
+      resultadoDiv.className = "resultado errado";
+    }
+    perguntaAtual++;
+    if (perguntaAtual < perguntas.length) {
+      setTimeout(mostrarPergunta, 2000);
+    } else {
+      setTimeout(() => {
+        document.getElementById("pergunta").textContent = "🎉 Parabéns! Você aprendeu como comprar na NexBuy.";
+        document.getElementById("opcoes").innerHTML = "";
+        resultadoDiv.textContent = "";
+      }, 2000);
+    }
+  }
+
+  function voltarPergunta() {
+    if (perguntaAtual > 0) {
+      perguntaAtual--;
+      mostrarPergunta();
+    } else {
+      alert("Você já está na primeira pergunta!");
+    }
+  }
+
+  mostrarPergunta();
+</script>
+
+</body>
+</html>
